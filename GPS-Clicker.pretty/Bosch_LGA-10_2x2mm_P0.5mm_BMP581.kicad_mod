@@ -1,0 +1,33 @@
+(footprint "Bosch_LGA-10_2x2mm_P0.5mm_BMP581"
+  (version 20241229) (generator "gen") (layer "F.Cu")
+  (descr "Bosch BMP581 LGA-10 2.0x2.0x0.75mm, land pattern from BST-BMP581-DS004-13 fig. 32 (pads 0.325x0.3, rows 1.525 apart). Top view as datasheet fig. 23: pins 1-2 on the top edge, numbering counter-clockwise. No vias or traces under the part.")
+  (tags "BMP581 barometer pressure LGA-10") (attr smd)
+  (property "Reference" "REF**" (at 0 -2.2 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (property "Value" "BMP581" (at 0 2.2 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (fp_rect (start -1 -1) (end 1 1) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+  (fp_rect (start -1.35 -1.35) (end 1.35 1.35) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+  (fp_line (start 0.7 -1.2) (end 1.2 -1.2) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
+  (fp_line (start 1.2 -1.2) (end 1.2 -0.95) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
+  (fp_circle (center 0.25 -1.55) (end 0.33 -1.55) (stroke (width 0.16) (type solid)) (fill yes) (layer "F.SilkS"))
+  (pad "1" smd rect (at 0.25 -0.7625) (size 0.3 0.325) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "2" smd rect (at -0.25 -0.7625) (size 0.3 0.325) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "3" smd rect (at -0.7625 -0.5) (size 0.325 0.3) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "4" smd rect (at -0.7625 0) (size 0.325 0.3) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "5" smd rect (at -0.7625 0.5) (size 0.325 0.3) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "6" smd rect (at -0.25 0.7625) (size 0.3 0.325) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "7" smd rect (at 0.25 0.7625) (size 0.3 0.325) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "8" smd rect (at 0.7625 0.5) (size 0.325 0.3) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "9" smd rect (at 0.7625 0) (size 0.325 0.3) (layers "F.Cu" "F.Mask" "F.Paste"))
+  (pad "10" smd rect (at 0.7625 -0.5) (size 0.325 0.3) (layers "F.Cu" "F.Mask" "F.Paste"))
+	(model "${KIPRJMOD}/3dmodels/Bosch_BMP581.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 0 0)
+		)
+	)
+)

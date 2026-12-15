@@ -1,0 +1,140 @@
+# BreadCrumb RTK
+
+A small handheld board that pairs a **u-blox ZED-F9P RTK GNSS receiver** with an
+**ESP32-S3** and a set of motion / environment sensors. Its main job: when the user
+presses **CLICK** (on the board, or a button mounted on the case), record a precise,
+time-stamped position. It is powered over USB-C, typically from a phone.
+
+> Intended-use details marked *(assumed)* are inferred from the design and should be
+> confirmed / corrected by the project owner.
+
+## Intended use
+
+- **Point marking / survey clicks.** Pressing CLICK marks the current position. The
+  ESP32 can also pulse the receiver's EXTINT input, so the F9P time-stamps the event in
+  GNSS time *(assumed)*.
+- **RTK accuracy.** The ZED-F9P is a dual-band (L1/L2) RTK receiver. To reach cm-level
+  positions it needs RTCM corrections, expected to come from a phone (NTRIP) over USB or
+  BLE through the ESP32 *(assumed)*.
+- **Orientation and altitude context.** IMU (LSM6DSV16X), magnetometer (MMC5983MA) and
+  barometer (BMP581) on a shared I2C bus give heading, tilt and pressure altitude for each
+  click.
+- **Timing and synchronisation.** The receiver's PPS goes to the ESP32. The SYNC header
+  (J4) brings out SYNC_IN / SYNC_OUT plus two spare GPIOs, so the board can be
+  synchronised with other instruments.
+- **Phone-powered.** USB-C (sink only, 5.1 kΩ CC pull-downs) for power, data and
+  flashing. When powered from an iPhone the budget is about 500 mA (see Power).
+
+## Block overview
+
+| Block | Parts | Notes |
+|---|---|---|
+| MCU | U1 ESP32-S3-MINI-1-N8 | Native USB on the USB-C port; PCB antenna at the left edge (keep-out, no copper) |
+| GNSS | U8 ZED-F9P-04B | UART to the ESP32, plus PPS, EXTINT, RESET, SAFEBOOT and RTK_STAT |
+| Antenna | J6 right-angle SMA | External active L1/L2 antenna, 3 V bias feed (antenna not on the BOM) |
+| Antenna power | Q2, R18 (10 Ω 1 W), L1, U10 OPA344, JP1 | Bias feed with short / open detection to the F9P (ANT_DET, ANT_SHORT) |
+| Sensors | U6 LSM6DSV16X (0x6A), U7 MMC5983MA (0x30), U9 BMP581 | I2C on IO37 / IO36, 4.7 kΩ pull-ups |
+| Power | F1 750 mA, FB1, U5 SRV05-4, U2 AP2114H-3.3, U3 TPS7A2033 | See Power |
+| User I/O | SW1 RESET, SW2 BOOT, SW3 CLICK, J7 case button, BZ1 piezo + Q1, D2 NeoPixel | |
+| Expansion | J2 SERIAL, J5 JTAG, J4 SYNC, J3 Qwiic | |
+
+### ESP32 pin map (main signals)
+
+| Signal | GPIO | | Signal | GPIO |
+|---|---|---|---|---|
+| CLICK (SW3 / J7) | IO14 | | I2C SDA / SCL | IO37 / IO36 |
+| BOOT | IO0 | | IMU INT1 / IMU SYNC | IO34 / IO33 |
+| GNSS TX → ESP / ESP → GNSS RX | IO16 / IO17 | | MAG INT | IO35 |
+| GNSS RESET | IO15 | | BARO INT | IO48 |
+| GNSS EXTINT | IO18 | | Buzzer | IO26 |
+| GNSS PPS | IO21 | | NeoPixel data | IO38 |
+| Antenna off (ANT_OFF) | IO47 | | SYNC IN / OUT / IO12 / IO13 | IO10 / IO11 / IO12 / IO13 |
+| JTAG MTCK / MTDO / MTDI / MTMS | IO39 / IO40 / IO41 / IO42 | | USB D− / D+ | IO19 / IO20 |
+
+## Using the board
+
+- **Flashing:** over USB-C. Hold **BOOT**, tap **RESET**.
+- **GNSS firmware update:** TP8 / TP9 / TP11 / TP12 give direct access to the receiver
+  UART and reset. Hold the ESP32 in reset while doing it.
+- **Antenna power jumper (JP1, "ANT PWR"):**
+  - shunt on **ON** (pins 1–2): antenna bias always on.
+  - shunt on **MCU** (pins 2–3): the ESP32 switches it with ANT_OFF. High means off, and
+    a pull-up holds it off until firmware drives the pin low.
+- **Status LED:** one WS2812B (5 × 5 mm) on IO38.
+- **Buzzer:** piezo driven by an NPN switch from IO26.
+- **Headers (JST-XH, 2.5 mm):** serial J2, debug/JTAG J5 and sync J4 are mounted
+  latch-out at the board edge. Because of that, **pin 6 = GND and pin 5 = +3V3**; pin 1
+  is the far end. The silk names every pin. **All header I/O is 3.3 V only**: 5 V will
+  damage the ESP32.
+- **Qwiic (J3):** side-entry SH on the bottom edge next to the USB-C, on the main I2C
+  bus, 3.3 V.
+- **Case button (J7):** top-entry JST-XH on the right edge, wired in parallel with SW3.
+
+## Power
+
+- USB-C VBUS → 750 mA fuse → ferrite → **+5V**.
+- **+3V3** (AP2114H, up to 1 A): ESP32, NeoPixel, buzzer, headers, Qwiic.
+- **+3.3VA** (TPS7A2033, low-noise): GNSS receiver, antenna bias and all sensors. It has
+  its own pocket on the inner power plane, kept away from the ESP32's switching noise.
+- **R5 (0 Ω, DNP, silk "3V3A LINK")** bridges +3V3 → +3.3VA if the low-noise regulator
+  ever needs bypassing.
+- **iPhone budget:** about 500 mA. Keep Wi-Fi off and cap BLE TX power.
+- Power the board from USB only. Do not back-feed +3V3 through a connector.
+
+## Design considerations
+
+### RF / GNSS
+- The antenna line (SMA → ESD diode D5 → matching network → F9P) is a 50 Ω line, as short
+  as possible with no stubs. A GND via fence runs along both sides.
+- **C24 / C25 are DNP matching pads** (each labelled with its reference and "MATCH" underneath), and R19 is 0 Ω. They exist so the
+  match can be tuned later if the antenna or cable needs it. They are DNP on purpose and
+  so do not show in the 3D view.
+- The ESP32's PCB antenna needs the left-edge keep-out: no copper or parts there.
+- Antenna current is sensed (U10) so the F9P can report a shorted or open antenna.
+
+### Sensors
+- No traces or vias under the IMU (U6) or barometer (U9). Keep the barometer away from
+  heat sources.
+- Keep the magnetometer (U7) away from steel, magnets and high-current traces. This also
+  matters for the enclosure and for mounting hardware.
+
+### Board and assembly
+- 76 × 54 mm, 4 layers: top signal / **GND** / **power** (+3V3 with a +3.3VA pocket) /
+  bottom signal. Four M3 mounting holes.
+- **Single-sided assembly:** every part is on the top.
+- **Connectors sit at the board edges**, housings flush with the edge so cables and the
+  enclosure line up. The one exception is the Qwiic: its metal mounting tabs stick out
+  past the plastic and need 0.5 mm clearance to the edge, so its housing ends about
+  0.7 mm in.
+- The case-button connector is top-entry, placed away from the SMA, so the antenna cable
+  and the button cable can be plugged in together.
+- Buttons are labelled directly above themselves (RESET, BOOT, CLICK). Test loops are
+  grouped and labelled separately, so the two can't be confused.
+
+### Routing and checks
+- Routed by hand, net by net (no autorouter). No 90° corners or 90° tees.
+- Circuits follow the datasheet or reference designs (Espressif ESP32-S3 dev board, u-blox
+  ZED-F9P integration guidance). Nothing speculative was added.
+- Status at the last build: ERC 0 errors / 0 warnings; DRC 0 violations, 0 unconnected,
+  0 schematic-parity issues.
+- The **"footprint doesn't match library" DRC check is set to ignore** in
+  `GPS-Clicker.kicad_pro`. The silk generator trims each footprint's silkscreen where it
+  would print over pads or the board edge, so the board copies intentionally differ from
+  the library. **Don't run "Update Footprints from Library"**: it would undo the trimming.
+  Re-run the generator instead.
+- Silkscreen text is 0.8 mm or larger, except the small DNP labels (0.6 mm, 0.1 mm stroke). The DRC
+  minimum text height is set to 0.6 mm to allow them; check that your fab can print 0.6 mm text.
+
+## Regenerating
+
+Everything is produced by the scripts in `gen/`:
+
+```sh
+python3 gen/build_reference.py   # intended parts + connections
+python3 gen/merge_flat.py        # schematic
+python3 gen/check.py all         # schematic vs. reference
+# PCB: gen/pcbgen.py (placement + hand-specified routes), gen/silk.py (silkscreen)
+```
+
+Close the files in KiCad before regenerating, and reopen them afterwards without saving
+the old copy.
