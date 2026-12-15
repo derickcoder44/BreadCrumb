@@ -118,23 +118,8 @@ time-stamped position. It is powered over USB-C, typically from a phone.
 - Status at the last build: ERC 0 errors / 0 warnings; DRC 0 violations, 0 unconnected,
   0 schematic-parity issues.
 - The **"footprint doesn't match library" DRC check is set to ignore** in
-  `GPS-Clicker.kicad_pro`. The silk generator trims each footprint's silkscreen where it
-  would print over pads or the board edge, so the board copies intentionally differ from
-  the library. **Don't run "Update Footprints from Library"**: it would undo the trimming.
-  Re-run the generator instead.
+  `GPS-Clicker.kicad_pro`. Each footprint's silkscreen was trimmed where it would print
+  over pads or the board edge, so the board copies intentionally differ from the library.
+  **Don't run "Update Footprints from Library"**: it would undo the trimming.
 - Silkscreen text is 0.8 mm or larger, except the small DNP labels (0.6 mm, 0.1 mm stroke). The DRC
   minimum text height is set to 0.6 mm to allow them; check that your fab can print 0.6 mm text.
-
-## Regenerating
-
-Everything is produced by the scripts in `gen/`:
-
-```sh
-python3 gen/build_reference.py   # intended parts + connections
-python3 gen/merge_flat.py        # schematic
-python3 gen/check.py all         # schematic vs. reference
-# PCB: gen/pcbgen.py (placement + hand-specified routes), gen/silk.py (silkscreen)
-```
-
-Close the files in KiCad before regenerating, and reopen them afterwards without saving
-the old copy.

@@ -46,3 +46,4 @@ fp-info-cache
 gen/out/
 __pycache__/
 .DS_Store
+gen/
