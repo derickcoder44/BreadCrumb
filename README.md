@@ -115,7 +115,7 @@ time-stamped position. It is powered over USB-C, typically from a phone.
 - Routed by hand, net by net (no autorouter). No 90° corners or 90° tees.
 - Circuits follow the datasheet or reference designs (Espressif ESP32-S3 dev board, u-blox
   ZED-F9P integration guidance). Nothing speculative was added.
-- Status at the last build: ERC 0 errors / 0 warnings; DRC 0 violations, 0 unconnected,
+- Checks: ERC 0 errors / 0 warnings; DRC 0 violations, 0 unconnected,
   0 schematic-parity issues.
 - The **"footprint doesn't match library" DRC check is set to ignore** in
   `GPS-Clicker.kicad_pro`. Each footprint's silkscreen was trimmed where it would print
