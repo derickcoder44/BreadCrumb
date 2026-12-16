@@ -35,7 +35,7 @@ time-stamped position. It is powered over USB-C, typically from a phone.
 | Antenna power | Q2, R18 (10 Ω 1 W), L1, U10 OPA344, JP1 | Bias feed with short / open detection to the F9P (ANT_DET, ANT_SHORT) |
 | Sensors | U6 LSM6DSV16X (0x6A), U7 MMC5983MA (0x30), U9 BMP581 | I2C on IO37 / IO36, 4.7 kΩ pull-ups |
 | Power | F1 750 mA, FB1, U5 SRV05-4, U2 AP2114H-3.3, U3 TPS7A2033 | See Power |
-| User I/O | SW1 RESET, SW2 BOOT, SW3 CLICK, J7 case button, BZ1 piezo + Q1, D2 NeoPixel | |
+| User I/O | SW1 RESET, SW2 BOOT, SW3 CLICK, J7 case button, BZ1 piezo + Q1, D2 NeoPixel, D6 PPS lock LED + Q3 | |
 | Expansion | J2 SERIAL, J5 JTAG, J4 SYNC, J3 Qwiic | |
 
 ### ESP32 pin map (main signals)
@@ -61,6 +61,8 @@ time-stamped position. It is powered over USB-C, typically from a phone.
   - shunt on **MCU** (pins 2–3): the ESP32 switches it with ANT_OFF. High means off, and
     a pull-up holds it off until firmware drives the pin low.
 - **Status LED:** one WS2812B (5 × 5 mm) on IO38.
+- **Lock LED (D6, silk "LOCK"):** green, driven by the receiver's PPS output through Q3. It
+  blinks once a second when the receiver has a time fix, with no firmware involved.
 - **Buzzer:** piezo driven by an NPN switch from IO26.
 - **Headers (JST-XH, 2.5 mm):** serial J2, debug/JTAG J5 and sync J4 are mounted
   latch-out at the board edge. Because of that, **pin 6 = GND and pin 5 = +3V3**; pin 1
@@ -89,7 +91,9 @@ time-stamped position. It is powered over USB-C, typically from a phone.
 - **C24 / C25 are DNP matching pads** (each labelled with its reference and "MATCH" underneath), and R19 is 0 Ω. They exist so the
   match can be tuned later if the antenna or cable needs it. They are DNP on purpose and
   so do not show in the 3D view.
-- The ESP32's PCB antenna needs the left-edge keep-out: no copper or parts there.
+- The ESP32's PCB antenna needs the left-edge keep-out: no copper or parts there. The
+  keep-out runs 18.8 mm either side of the module's centre line, so the two left mounting
+  holes can sit in the corners, about 11 mm clear of the antenna.
 - Antenna current is sensed (U10) so the F9P can report a shorted or open antenna.
 
 ### Sensors
@@ -100,7 +104,8 @@ time-stamped position. It is powered over USB-C, typically from a phone.
 
 ### Board and assembly
 - 76 × 54 mm, 4 layers: top signal / **GND** / **power** (+3V3 with a +3.3VA pocket) /
-  bottom signal. Four M3 mounting holes.
+  bottom signal. Four M3 mounting holes on a **65 × 45 mm** grid (centre to centre). 70 mm
+  doesn't fit: the 6.4 mm grounded pads would overhang the 76 mm board.
 - **Single-sided assembly:** every part is on the top.
 - **Connectors sit at the board edges**, housings flush with the edge so cables and the
   enclosure line up. The one exception is the Qwiic: its metal mounting tabs stick out
@@ -113,6 +118,13 @@ time-stamped position. It is powered over USB-C, typically from a phone.
 
 ### Routing and checks
 - Routed by hand, net by net (no autorouter). No 90° corners or 90° tees.
+- **USB D+ / D−** follow Espressif's layout guidance:
+  - routed as a differential pair: 0.25 mm tracks with a 0.15 mm gap, about 90 Ω on a
+    standard JLCPCB 1.6 mm 4-layer stack-up
+  - the pair passes straight through the ESD array (U5)
+  - it drops to the bottom layer once, with a ground return via beside the vias
+  - the bottom-layer run stays over the solid +3V3 plane, clear of the +3.3VA split
+  - the 22 Ω series resistors (R3 / R4) sit beside the ESP32's USB pins
 - Circuits follow the datasheet or reference designs (Espressif ESP32-S3 dev board, u-blox
   ZED-F9P integration guidance). Nothing speculative was added.
 - Checks: ERC 0 errors / 0 warnings; DRC 0 violations, 0 unconnected,

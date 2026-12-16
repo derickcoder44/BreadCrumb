@@ -13,10 +13,13 @@ Q1,1,NPN transistor (buzzer driver),Changjing,MMBT3904,SOT-23,C20526,JLCPCB 3.49
 U2,1,3.3 V 1 A regulator (main),Diodes Inc.,AP2114H-3.3TRG1,SOT-223,C150716,JLCPCB 16039,0.25,
 U3,1,3.3 V 300 mA low-noise regulator (GPS and sensors),Texas Instruments,TPS7A2033PDBVR,SOT-23-5,C2862740,JLCPCB 115054,0.21,
 U5,1,USB ESD protection,Semtech,SRV05-4.TCT,SOT-23-6,C13612,JLCPCB 45483,0.16,
-D2,1,NeoPixel status LED,Worldsemi,WS2812B-2020-V6,2020,C52917434,JLCPCB 1093448,0.09,Runs from 3.3 V
+D2,1,NeoPixel status LED (5 x 5 mm),Worldsemi,WS2812B-B-V6,5050,C52941391,JLCPCB 67768 (checked 2026-12-15),0.09,Runs from 3.3 V (rated 3.3-5.3 V); JLCPCB lists it as Standard assembly only
+Q3,1,PPS lock LED switch (N-channel MOSFET),Changjing,2N7002,SOT-23,C8545,JLCPCB 4.86M (checked 2026-12-15),0.015,Gate on the receiver's PPS output
+D6,1,PPS lock LED (green),CHONGTIAN,CT-1608UGC-P4,0603,C52675989,JLCPCB 409089 (checked 2026-12-15),0.003,Blinks once a second when the receiver has a fix
 D5,1,Antenna-line ESD diode 0.25 pF,WILLSEMI,ESD5311N-2/TR,DFN1006-2L,C153721,JLCPCB 607950 (checked 2026-12-13),0.03,"5 V standoff, clamps at 21 V; part terminals checked against the SOD-882 footprint pads"
 J1,1,USB-C receptacle 16-pin,Korean Hroparts,TYPE-C-31-M-12,SMD + THT stakes,C165948,JLCPCB 194167,0.19,
 J6,1,SMA jack for GPS antenna (right angle; through hole),BAT WIRELESS,BWSMA-KWE-Z001,THT right angle,C496551,JLCPCB 122001 (checked 2026-12-13),0.52,Replaces the edge-mount SMA that kept breaking: four ground posts soldered through the board; footprint from the LCSC/EasyEDA pattern; barrel overhangs the board edge
+J7,1,Case button connector: JST XH 2-pin,JST,B2B-XH-A(LF)(SN),THT,C158012,JLCPCB 321361 (checked 2026-12-15),0.04,In parallel with SW3; mates with XHP-2 housing
 J3,1,Qwiic I2C connector,JST,SM04B-SRSS-TB(LF)(SN),JST-SH 4-pin,C160404,JLCPCB 30790,0.21,
 "J2,J4,J5",3,JST XH 6-pin header 2.5 mm,JST,B6B-XH-A(LF)(SN),THT,C144397,JLCPCB 34639,0.09,"Serial, sync and debug; mates with XHP-6 housing"
 F1,1,Resettable fuse 750 mA hold,Brightking,SMD0805B075TF,0805,C269105,JLCPCB 62681,0.03,750 mA chosen because a 500 mA part derates to 0.40 A at 40 C
@@ -31,8 +34,9 @@ SW3,1,Click button,Omron,B3F-1052,THT 6x6 H7.3,C87037,JLCPCB 3805,0.19,
 C9,1,22 uF X5R 25 V,Samsung,CL21A226MAQNNNE,0805,C45783,JLCPCB 4.25M,0.073,End of life at the manufacturer; JLCPCB still stocks it. Same-size successor: CL21A226MAYNNNE (C602037)
 "C24,C25",2,Antenna tuning capacitor (not fitted),-,-,0402,-,-,0,Do not populate - value chosen during RF tuning
 "R1,R2",2,5.1 k 1%,Uniroyal,0603WAF5101T5E,0603,C23186,JLCPCB 14.1M,0.002,
-"R3,R4",2,22 ohm 1%,Uniroyal,0603WAF220JT5E,0603,C23345,JLCPCB 5.92M,0.001,USB series
+"R3,R4",2,22 ohm 1%,Uniroyal,0603WAF220JT5E,0603,C23345,JLCPCB 5.92M,0.001,USB series; placed beside the ESP32 (Espressif checklist)
 "R7,R8,R10,R22,R24,R27",6,10 k 1%,Uniroyal,0603WAF1002T5E,0603,C25804,JLCPCB 46.1M,0.002,
+R28,1,330 ohm 1%,Uniroyal,0603WAF3300T5E,0603,C23138,JLCPCB 2.07M (checked 2026-12-15),0.001,PPS LED current: about 1-2.4 mA over the LED's 2.5-3.0 V forward voltage
 R9,1,499 ohm 1%,Uniroyal,0603WAF4990T5E,0603,C23065,JLCPCB 352201,0.002,Value from Espressif design guidelines
 "R20,R21,R23,R25",4,1 k 1%,Uniroyal,0603WAF1001T5E,0603,C21190,JLCPCB 34.7M,0.002,Buzzer base and discharge resistors; IMU sync series resistor; antenna supervisor divider
 "R13,R14",2,4.7 k 1%,Uniroyal,0603WAF4701T5E,0603,C23162,JLCPCB 18.8M,0.002,I2C pull-ups
