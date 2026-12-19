@@ -1,0 +1,122 @@
+(footprint "BatteryHolder_LAILAN_CR1220-DIP90-B01"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "LAILAN LAIL-CR1220-DIP90-B01-1AJ through-hole CR1220 coin cell holder (LCSC C55318133). Origin at the - pin (cell centre); + pin on the tab side, 7.75 mm away. Body 14.7 mm diameter, 16.2 mm including the + tab; sits on three 1.3 mm pegs that need no holes.")
+	(tags "battery holder coin cell CR1220 THT")
+	(property "Reference" "BT**"
+		(at 0 2.5 0)
+		(layer "F.SilkS")
+		(effects
+			(font (size 1 1) (thickness 0.15))
+		)
+	)
+	(property "Value" "CR1220"
+		(at 0 9.6 0)
+		(layer "F.Fab")
+		(effects
+			(font (size 1 1) (thickness 0.15))
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font (size 1.27 1.27) (thickness 0.15))
+		)
+	)
+	(property "Datasheet" "https://www.lcsc.com/datasheet/C55318133.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font (size 1.27 1.27) (thickness 0.15))
+		)
+	)
+	(property "Description" "CR1220 coin cell holder, through hole"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font (size 1.27 1.27) (thickness 0.15))
+		)
+	)
+	(attr through_hole)
+	(fp_circle
+		(center 0 0)
+		(end 7.35 0)
+		(stroke (width 0.1) (type default))
+		(fill none)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start -1.6 -8.85)
+		(end 1.6 -6.9)
+		(stroke (width 0.1) (type default))
+		(fill none)
+		(layer "F.Fab")
+	)
+	(fp_arc
+		(start -2.15 -7.15)
+		(mid -7.47 0.52)
+		(end 0 7.47)
+		(stroke (width 0.15) (type default))
+		(layer "F.SilkS")
+	)
+	(fp_arc
+		(start 0 7.47)
+		(mid 7.47 0.52)
+		(end 2.15 -7.15)
+		(stroke (width 0.15) (type default))
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -3.2 -7.75)
+		(end -2.2 -7.75)
+		(stroke (width 0.15) (type default))
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.7 -8.25)
+		(end -2.7 -7.25)
+		(stroke (width 0.15) (type default))
+		(layer "F.SilkS")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -3 0)
+		(layer "F.Fab")
+		(effects
+			(font (size 1 1) (thickness 0.15))
+		)
+	)
+	(fp_poly
+		(pts (xy 2.1000 -7.5639) (xy 2.6959 -7.3726) (xy 3.2746 -7.1344) (xy 3.8325 -6.8509) (xy 4.3661 -6.5238) (xy 4.8719 -6.1553) (xy 5.3467 -5.7476) (xy 5.7876 -5.3034) (xy 6.1916 -4.8256) (xy 6.5564 -4.3170) (xy 6.8794 -3.7810) (xy 7.1588 -3.2210) (xy 7.3926 -2.6405) (xy 7.5794 -2.0432) (xy 7.7181 -1.4329) (xy 7.8077 -0.8136) (xy 7.8477 -0.1890) (xy 7.8378 0.4367) (xy 7.7781 1.0597) (xy 7.6690 1.6759) (xy 7.5111 2.2815) (xy 7.3055 2.8726) (xy 7.0535 3.4454) (xy 6.7566 3.9964) (xy 6.4168 4.5219) (xy 6.0362 5.0187) (xy 5.6172 5.4836) (xy 5.1626 5.9136) (xy 4.6751 6.3060) (xy 4.1579 6.6584) (xy 3.6143 6.9685) (xy 3.0477 7.2342) (xy 2.4617 7.4540) (xy 1.8601 7.6264) (xy 1.2467 7.7504) (xy 0.6253 7.8251) (xy -0.0000 7.8500) (xy -0.6253 7.8251) (xy -1.2467 7.7504) (xy -1.8601 7.6264) (xy -2.4617 7.4540) (xy -3.0477 7.2342) (xy -3.6143 6.9685) (xy -4.1579 6.6584) (xy -4.6751 6.3060) (xy -5.1626 5.9136) (xy -5.6172 5.4836) (xy -6.0362 5.0187) (xy -6.4168 4.5219) (xy -6.7566 3.9964) (xy -7.0535 3.4454) (xy -7.3055 2.8726) (xy -7.5111 2.2815) (xy -7.6690 1.6759) (xy -7.7781 1.0597) (xy -7.8378 0.4367) (xy -7.8477 -0.1890) (xy -7.8077 -0.8136) (xy -7.7181 -1.4329) (xy -7.5794 -2.0432) (xy -7.3926 -2.6405) (xy -7.1588 -3.2210) (xy -6.8794 -3.7810) (xy -6.5564 -4.3170) (xy -6.1916 -4.8256) (xy -5.7876 -5.3034) (xy -5.3467 -5.7476) (xy -4.8719 -6.1553) (xy -4.3661 -6.5238) (xy -3.8325 -6.8509) (xy -3.2746 -7.1344) (xy -2.6959 -7.3726) (xy -2.1000 -7.5639) (xy -2.1000 -9.3500) (xy 2.1000 -9.3500))
+		(stroke (width 0.05) (type solid))
+		(fill none)
+		(layer "F.CrtYd")
+	)
+	(pad "1" thru_hole rect
+		(at 0 -7.75)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "2" thru_hole circle
+		(at 0 0)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "" np_thru_hole circle (at 0 6.41) (size 1.15 1.15) (drill 1.15) (layers "*.Cu" "*.Mask"))
+	(pad "" np_thru_hole circle (at -5.55 -3.2) (size 1.15 1.15) (drill 1.15) (layers "*.Cu" "*.Mask"))
+	(pad "" np_thru_hole circle (at 5.55 -3.2) (size 1.15 1.15) (drill 1.15) (layers "*.Cu" "*.Mask"))
+	(model "${KIPRJMOD}/3dmodels/LAILAN_CR1220-DIP90-B01.step"
+		(offset (xyz 0 0 -1.3))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)
