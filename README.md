@@ -72,6 +72,10 @@ time-stamped position. It is powered over USB-C, typically from a phone.
   keeps its almanac / ephemeris and does a hot start after power-off. The holder is the only
   through-hole part on the back; hand-solder it after reflow. Fit a CR1220 cell (not on the
   BOM). Without a cell the receiver still works, it just cold-starts every time.
+  The holder's three Ø0.95 mm plastic locating pegs go into **1.15 mm** non-plated holes.
+  The datasheet's layout leaves these holes out, so the size is ours: the peg plus ~0.1 mm
+  per side. JLCPCB's non-plated hole tolerance is ±0.2 mm; at the small end a peg is a
+  light press fit (push it in or shave it).
 - **JTAG source (R34 / R35 on IO3):** R34 (fitted) pulls IO3 high, R35 (DNP) is the
   pull-down option. IO3 only selects the JTAG source if the `STRAP_JTAG_SEL` eFuse is
   burned; on a stock chip JTAG stays on the USB port and J5 needs the `DIS_USB_JTAG` eFuse.
@@ -115,6 +119,8 @@ time-stamped position. It is powered over USB-C, typically from a phone.
   keep-out runs 18.8 mm either side of the module's centre line, so the two left mounting
   holes can sit in the corners, about 11 mm clear of the antenna.
 - Antenna current is sensed (U10) so the F9P can report a shorted or open antenna.
+- **Testing the antenna line:** see [RF-TEST.md](RF-TEST.md). It covers the u-center signal
+  check and a VNA return-loss test that uses the C25 footprint as the 50 Ω termination.
 
 ### Sensors
 - No traces or vias under the IMU (U6) or barometer (U9). Keep the barometer away from
